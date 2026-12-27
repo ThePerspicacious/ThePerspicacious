@@ -26,7 +26,7 @@ jobs:
           {
             "name": "Perspicacious",
             "username": "ThePerspicacious",
-            "constellation": "Machina",
+            "constellation": "BELIEVE",
             "constellation_gloss": "THE ENGINE",
             "plate": "I",
             "tagline": "Systems, Python & Async Streams",
@@ -51,17 +51,7 @@ jobs:
           EOF
           npx -y github:beydemirfurkan/awesome-github-profile fill star-atlas --data me.json --out .
           rm -f me.json
-
-      - name: Generate 3D Cyberpunk Contribution City
-        uses: yoshi389111/github-profile-3d-contrib@latest
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-
-      - name: Stamp daily sync timestamp
-        run: |
           echo "" >> README.md
-          echo "<div align=\"center\"><img src=\"./profile-3d-contrib/profile-night-rainbow.svg\" alt=\"Contribution Skyline\" width=\"100%\" /></div>" >> README.md
           echo "<!-- synced: $(date -u +%Y-%m-%d) -->" >> README.md
 
       - name: Commit and push profile
@@ -69,4 +59,4 @@ jobs:
           git config user.name "ThePerspicacious"
           git config user.email "novaxgamingsm02@gmail.com"
           git add -A
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update Star Atlas & contribution skyline" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update Star Atlas chart" && git push)
