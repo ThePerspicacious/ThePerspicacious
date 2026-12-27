@@ -1,0 +1,27 @@
+name: Update Profile README
+
+on:
+  schedule:
+    # Runs daily at 12:00 PM UTC (5:30 PM IST)
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Python script
+        run: python update_readme.py
+
+      - name: Commit and push updated README
+        run: |
+          git config user.name "ThePerspicacious"
+          git config user.email "novaxgamingsm02@gmail.com"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Refresh daily tech headlines" && git push)
