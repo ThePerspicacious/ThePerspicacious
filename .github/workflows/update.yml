@@ -24,7 +24,7 @@ jobs:
         run: |
           cat << 'EOF' > me.json
           {
-            "name": "ThePerspicacious",
+            "name": "Perspicacious",
             "username": "ThePerspicacious",
             "constellation": "Machina",
             "constellation_gloss": "THE ENGINE",
@@ -33,21 +33,19 @@ jobs:
             "epoch": "2026.9",
             "about": "Building real-time Python tooling, async signal monitors, and automated workflows.",
             "star_one_name": "signal-monitor",
-            "star_one_mag": "★ 1",
+            "star_one_mag": "1",
             "project_one_desc": "Real-time multi-stream async signal monitor",
             "star_two_name": "cs50p-labs",
-            "star_two_mag": "★ 1",
+            "star_two_mag": "1",
             "project_two_desc": "Python fundamentals, regex, and unit testing",
             "star_three_name": "profile-engine",
-            "star_three_mag": "★ 1",
+            "star_three_mag": "1",
             "project_three_desc": "Automated GitHub SVG telemetry pipeline",
             "star_four_name": "cli-tools",
-            "star_four_mag": "★ 1",
-            "project_four_desc": "Command-line utilities and file parsers",
+            "star_four_mag": "1",
             "star_five_name": "net-scripts",
-            "star_five_mag": "★ 1",
-            "project_five_desc": "Network automation and API fetchers",
-            "website": "github.com/ThePerspicacious",
+            "star_five_mag": "1",
+            "website": "github.com",
             "website_url": "https://github.com"
           }
           EOF
