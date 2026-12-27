@@ -15,14 +15,60 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Run Python script
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate Star Atlas SVG
+        run: |
+          cat << 'EOF' > me.json
+          {
+            "name": "ThePerspicacious",
+            "username": "ThePerspicacious",
+            "constellation": "Machina",
+            "constellation_gloss": "THE ENGINE",
+            "plate": "I",
+            "tagline": "Systems, Python & Async Streams",
+            "epoch": "2026.9",
+            "about": "Building real-time Python tooling, async signal monitors, and automated workflows.",
+            "star_one_name": "signal-monitor",
+            "star_one_mag": "★ 1",
+            "project_one_desc": "Real-time multi-stream async signal monitor",
+            "star_two_name": "cs50p-labs",
+            "star_two_mag": "★ 1",
+            "project_two_desc": "Python fundamentals, regex, and unit testing",
+            "star_three_name": "profile-engine",
+            "star_three_mag": "★ 1",
+            "project_three_desc": "Automated GitHub SVG telemetry pipeline",
+            "star_four_name": "cli-tools",
+            "star_four_mag": "★ 1",
+            "project_four_desc": "Command-line utilities and file parsers",
+            "star_five_name": "net-scripts",
+            "star_five_mag": "★ 1",
+            "project_five_desc": "Network automation and API fetchers",
+            "website": "github.com/ThePerspicacious",
+            "website_url": "https://github.com"
+          }
+          EOF
+          npx -y github:beydemirfurkan/awesome-github-profile fill star-atlas --data me.json --out .
+          rm -f me.json
+
+      - name: Generate 3D Cyberpunk Contribution City
+        uses: yoshi389111/github-profile-3d-contrib@latest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python update_readme.py
+          USERNAME: ${{ github.repository_owner }}
 
-      - name: Commit and push updated README
+      - name: Stamp daily sync timestamp
+        run: |
+          echo "" >> README.md
+          echo "<div align=\"center\"><img src=\"./profile-3d-contrib/profile-night-rainbow.svg\" alt=\"Contribution Skyline\" width=\"100%\" /></div>" >> README.md
+          echo "<!-- synced: $(date -u +%Y-%m-%d) -->" >> README.md
+
+      - name: Commit and push profile
         run: |
           git config user.name "ThePerspicacious"
-          git config user.email "YOUR_GITHUB_EMAIL@example.com"
-          git add README.md lunar-outpost.svg
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Lunar Outpost telemetry" && git push)
+          git config user.email "novaxgamingsm02@gmail.com"
+          git add -A
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update Star Atlas & contribution skyline" && git push)
