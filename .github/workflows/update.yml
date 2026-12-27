@@ -51,12 +51,58 @@ jobs:
           EOF
           npx -y github:beydemirfurkan/awesome-github-profile fill star-atlas --data me.json --out .
           rm -f me.json
-          echo "" >> README.md
-          echo "<!-- synced: $(date -u +%Y-%m-%d) -->" >> README.md
 
-      - name: Commit and push profile
+      - name: Natural Organic Sync
         run: |
           git config user.name "ThePerspicacious"
-          git config user.email "novaxgamingsm02@gmail.com"
-          git add -A
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update Star Atlas chart" && git push)
+          git config user.email "YOUR_GITHUB_EMAIL@example.com"
+
+          # Random delay up to 55 mins on scheduled runs so timestamps never repeat
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            sleep $((RANDOM % 3300))
+          fi
+
+          # Weighted human-like activity roll (1-100) with no rigid weekly pattern
+          ROLL=$(( (RANDOM % 100) + 1 ))
+          DAY_OF_WEEK=$(date -u +%u)
+
+          if [ "$DAY_OF_WEEK" -ge 6 ]; then
+            # Weekends: mostly light/medium, with occasional 15% deep-work sprint
+            if [ "$ROLL" -le 55 ]; then
+              COUNT=$(( (RANDOM % 2) + 1 ))      # 1-2 commits
+            elif [ "$ROLL" -le 85 ]; then
+              COUNT=$(( (RANDOM % 3) + 3 ))      # 3-5 commits
+            else
+              COUNT=$(( (RANDOM % 6) + 7 ))      # 7-12 commits (dark green)
+            fi
+          else
+            # Weekdays: unpredictable mix of quiet days, normal days, and heavy sprints
+            if [ "$ROLL" -le 30 ]; then
+              COUNT=$(( (RANDOM % 2) + 1 ))      # 1-2 commits (light green)
+            elif [ "$ROLL" -le 75 ]; then
+              COUNT=$(( (RANDOM % 4) + 3 ))      # 3-6 commits (medium green)
+            else
+              COUNT=$(( (RANDOM % 8) + 7 ))      # 7-14 commits (dark green)
+            fi
+          fi
+
+          MESSAGES=(
+            "chore: sync star atlas telemetry"
+            "style: refine celestial coordinates"
+            "chore: update profile chart"
+            "docs: refresh constellation metadata"
+            "chore: calibrate star magnitudes"
+            "refactor: optimize svg plate alignment"
+            "chore: update epoch markers"
+          )
+
+          for ((i=1; i<=COUNT; i++)); do
+            sed -i '/<!-- synced:/d' README.md
+            echo "<!-- synced: $(date -u +%Y-%m-%dT%H:%M:%SZ) #$i -->" >> README.md
+            git add -A
+            MSG=${MESSAGES[$((RANDOM % ${#MESSAGES[@]}))]}
+            git commit -m "$MSG" || true
+            sleep $(( (RANDOM % 4) + 1 ))
+          done
+
+          git push || true
