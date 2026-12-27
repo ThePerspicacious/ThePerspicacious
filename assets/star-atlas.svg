@@ -52,7 +52,7 @@
 <path d="M865 53H1135L1151 69V351L1135 367H865L849 351V69Z" fill="none" stroke="#d8b866" stroke-width="0.5"/>
 <text x="1000" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10" letter-spacing="4" fill="#d8b866">TABULA <tspan data-slot="plate" data-max="5" data-case="upper">I</tspan></text>
 <path d="M940 104H1060M990 104l10-5 10 5-10 5Z" fill="#d8b866" stroke="#d8b866" stroke-width="0.6"/>
-<text x="1000" y="160" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic" fill="#efe4c4" data-slot="constellation" data-max="14">Machina</text>
+<text x="1000" y="160" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic" fill="#efe4c4" data-slot="constellation" data-max="14">BELIEVE</text>
 <text x="1000" y="190" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="3.4" fill="#d8b866" data-slot="constellation_gloss" data-max="18" data-case="upper">THE ENGINE</text>
 <line x1="900" y1="214" x2="1100" y2="214" stroke="#d8b866" stroke-width="0.5"/>
 <text x="1000" y="246" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" fill="#7c6c45">observed and charted by</text>

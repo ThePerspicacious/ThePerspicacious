@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/star-atlas.svg" alt="Perspicacious — the constellation Machina" width="100%" />
+  <img src="./assets/star-atlas.svg" alt="Perspicacious — the constellation BELIEVE" width="100%" />
 </p>
 
 Building real-time Python tooling, async signal monitors, and automated workflows.
@@ -10,5 +10,4 @@ Building real-time Python tooling, async signal monitors, and automated workflow
 
 [github.com](https://github.com) · [GitHub](https://github.com/ThePerspicacious)
 
-<div align="center"><img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="Contribution Skyline" width="100%" /></div>
 <!-- synced: 2026-12-27 -->
