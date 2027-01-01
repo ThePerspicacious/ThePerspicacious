@@ -2,7 +2,7 @@ name: Update Profile README
 
 on:
   schedule:
-    - cron: '0 12 * * *'
+    - cron: '17 2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -49,13 +49,13 @@ jobs:
             "website_url": "https://github.com"
           }
           EOF
-          npx -y github:beydemirfurkan/awesome-github-profile fill star-atlas --data me.json --out .
+          npx -y github:beydemirfurkan/awesome-github-profile#b065d891d661cdaacff4e6a0be643199698931c1 fill star-atlas --data me.json --out .
           rm -f me.json
 
       - name: Natural Organic Sync
         run: |
           git config user.name "ThePerspicacious"
-          git config user.email "YOUR_GITHUB_EMAIL@example.com"
+          git config user.email "283425844+ThePerspicacious@users.noreply.github.com"
 
           # Random delay up to 55 mins on scheduled runs so timestamps never repeat
           if [ "${{ github.event_name }}" = "schedule" ]; then
@@ -105,4 +105,4 @@ jobs:
             sleep $(( (RANDOM % 4) + 1 ))
           done
 
-          git push || true
+          git push
