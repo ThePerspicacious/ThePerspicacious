@@ -49,7 +49,7 @@ jobs:
             "website_url": "https://github.com"
           }
           EOF
-          npx -y github:beydemirfurkan/awesome-github-profile#b065d891d661cdaacff4e6a0be643199698931c1 fill star-atlas --data me.json --out .
+          npx -y https://codeload.github.com/beydemirfurkan/awesome-github-profile/tar.gz/b065d891d661cdaacff4e6a0be643199698931c1 fill star-atlas --data me.json --out .
           rm -f me.json
 
       - name: Natural Organic Sync
